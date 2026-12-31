@@ -10,29 +10,44 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: spaidy-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    name: Test and build SPAIDY
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Setup Java
+      - name: Setup Java 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
           cache: gradle
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK
+      # Use the Android SDK already installed
+      # on the GitHub hosted runner.
+      - name: Verify Android SDK
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" \
+            -type f -name sdkmanager | head -n 1)
+          test -n "$SDKMANAGER"
+          echo "SDK Manager: $SDKMANAGER"
+
+      - name: Install Android SDK platform
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" \
+            -type f -name sdkmanager | head -n 1)
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" --install "platforms;android-37"
 
       - name: Restore debug keystore
         run: |
@@ -53,18 +68,25 @@ jobs:
           fi
 
       - name: Enable Gradle wrapper
-        run: chmod +x gradlew
+        run: chmod +x ./gradlew
 
-      - name: Run tests
+      - name: Run unit tests
         run: ./gradlew --no-daemon :app:testDebugUnitTest
 
-      - name: Build APK
+      - name: Build Debug APK
         run: ./gradlew --no-daemon :app:assembleDebug
 
-      - name: Upload APK
+      - name: Verify APK
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          ls -lh "$APK"
+          sha256sum "$APK"
+
+      - name: Upload SPAIDY APK
         uses: actions/upload-artifact@v6
         with:
           name: SPAIDY-Debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 14
           if-no-files-found: error
+          retention-days: 14
