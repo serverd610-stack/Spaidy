@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Source image emblem spans ~63% of 1024px canvas; at 96dp the emblem fits cleanly inside the 66dp safe zone -->
+    <item
+        android:width="96dp"
+        android:height="96dp"
+        android:drawable="@drawable/spaidy_launcher_icon_1798732150609"
+        android:gravity="center" />
+</layer-list>

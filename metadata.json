@@ -1,0 +1,6 @@
+{
+  "name": "SPAIDY",
+  "description": "Futuristic spider-inspired AI voice assistant with animated character, Gemini AI, floating bubble, screen vision, and safety-gated Android phone control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,263 @@
+<resources>
+    <string name="app_name">SPAIDY</string>
+
+    <!-- Branding & Greeting -->
+    <string name="spaidy_brand">SPAIDY</string>
+    <string name="spaidy_greeting">Hey, I\'m Spaidy.</string>
+    <string name="spaidy_phase_badge">V1.0 FINAL</string>
+    <string name="spaidy_splash_tagline">INTELLIGENT ANDROID ASSISTANT</string>
+
+    <!-- Character Status Messages -->
+    <string name="status_sleeping">Resting softly · Tap Mic or any state</string>
+    <string name="status_idle">Ready when you are.</string>
+    <string name="status_listening">Listening live · Microphone active</string>
+    <string name="status_thinking">Thinking with Gemini AI…</string>
+    <string name="status_speaking">Speaking · Tap Stop to interrupt</string>
+    <string name="status_error">Alert · Returning to idle…</string>
+
+    <!-- Character State Labels -->
+    <string name="state_sleeping">Sleeping</string>
+    <string name="state_idle">Idle</string>
+    <string name="state_listening">Listening</string>
+    <string name="state_thinking">Thinking</string>
+    <string name="state_speaking">Speaking</string>
+    <string name="state_error">Error</string>
+    <string name="state_dev_triggers_heading">ANIMATION STATE TRIGGERS</string>
+    <string name="state_dev_signal_tag">LIVE MIC</string>
+    <string name="state_dev_simulated_tag">SIMULATED</string>
+    <string name="state_paused_badge">PAUSED</string>
+
+    <!-- Voice Session Badges -->
+    <string name="voice_state_idle">VOICE READY</string>
+    <string name="voice_state_listening">MIC ACTIVE</string>
+    <string name="voice_state_processing">PROCESSING</string>
+    <string name="voice_state_speaking">SPEAKING</string>
+    <string name="voice_state_stopped">STOPPED</string>
+    <string name="voice_state_error">VOICE ERROR</string>
+
+    <!-- Live Conversation & AI Area -->
+    <string name="conversation_heading">SPAIDY AI</string>
+    <string name="conversation_preview_tag">GEMINI</string>
+    <string name="transcript_empty_hint">Speak with the mic or type below in English, Hindi, or Gujarati.</string>
+    <string name="transcript_partial_label">Hearing…</string>
+    <string name="transcript_final_label">You</string>
+    <string name="ai_reply_label">Spaidy</string>
+    <string name="ai_reply_streaming">Spaidy · Thinking live…</string>
+    <string name="ai_state_thinking">AI THINKING</string>
+    <string name="ai_state_streaming">STREAMING</string>
+    <string name="ai_state_cancelled">CANCELLED</string>
+    <string name="ai_state_error">AI ERROR</string>
+    <string name="ai_input_placeholder">Ask Spaidy…</string>
+    <string name="ai_send_button">Send</string>
+    <string name="ai_cancel_button">Cancel</string>
+    <string name="ai_model_fallback_badge">FALLBACK</string>
+    <string name="transcript_speak_back">Speak Back</string>
+    <string name="transcript_clear">Clear</string>
+    <string name="conversation_prompt_placeholder">AI powered by Firebase AI Logic · No API key stored on device.</string>
+
+    <!-- Permissions & Errors -->
+    <string name="permission_mic_title">Microphone access needed</string>
+    <string name="permission_mic_body">Allow microphone permission to capture real speech. Audio is never saved or recorded in the background.</string>
+    <string name="permission_mic_grant">Allow Mic</string>
+    <string name="permission_mic_settings">App Settings</string>
+    <string name="error_stt_unavailable">Speech recognition is unavailable on this device.</string>
+    <string name="error_stt_permission">Microphone permission is required to listen.</string>
+    <string name="error_stt_no_match">Didn\'t catch that. Tap the mic and try again.</string>
+    <string name="error_stt_timeout">No speech detected. Listening stopped.</string>
+    <string name="error_stt_audio">Audio input error. Check your microphone and retry.</string>
+    <string name="error_stt_network">Speech service network error. Please try again.</string>
+    <string name="error_stt_busy">Recognizer is busy. Resetting session…</string>
+    <string name="error_stt_generic">Speech recognition interrupted. Tap mic to retry.</string>
+    <string name="error_tts_unavailable">Text-to-Speech engine is unavailable on this device.</string>
+    <string name="error_tts_language_missing">Selected language voice pack is not installed on this device.</string>
+    <string name="error_tts_failed">Unable to play speech output right now.</string>
+
+    <!-- Controls & Content Descriptions -->
+    <string name="cd_spaidy_avatar">Spaidy animated spider-inspired AI assistant character in %1$s state</string>
+    <string name="cd_mic_button">Start or stop live microphone listening</string>
+    <string name="cd_stop_audio_button">Stop listening or interrupt speech playback</string>
+    <string name="cd_screen_button">Start or stop screen sharing for visual understanding</string>
+    <string name="cd_settings_button">Open voice and design settings</string>
+    <string name="cd_launcher_emblem">Spaidy circular emblem</string>
+    <string name="cd_clear_transcript">Clear transcript</string>
+    <string name="cd_send_message">Send message to Spaidy AI</string>
+    <string name="cd_cancel_ai">Cancel active AI request</string>
+    <string name="cd_delete_memory">Delete approved memory</string>
+    <string name="control_mic_label">MIC</string>
+    <string name="control_listening_label">STOP MIC</string>
+    <string name="control_stop_label">STOP</string>
+    <string name="control_screen_label">SCREEN</string>
+    <string name="control_phase_note">Voice + AI + Vision + Phone Control · Tap Stop anytime</string>
+
+    <!-- Languages -->
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_gujarati">Gujarati</string>
+
+    <!-- Voice, Memory & Design Settings Sheet -->
+    <string name="settings_sheet_title">Settings &amp; Safety</string>
+    <string name="settings_sheet_subtitle">Phase 8 · Integrated Release v1.0</string>
+    <string name="settings_sheet_close">Done</string>
+    <string name="settings_voice_section">Voice Output Engine (TTS)</string>
+    <string name="settings_language_label">Language</string>
+    <string name="settings_male_pref_label">Prefer male voice</string>
+    <string name="settings_male_pref_note">Selects a male voice only if reported and installed on this device.</string>
+    <string name="settings_voice_list_label">Installed voices on device</string>
+    <string name="settings_voice_none">No voice metadata returned for this language yet. System default will be used if installed.</string>
+    <string name="settings_voice_male_tag">MALE (DETECTED)</string>
+    <string name="settings_voice_default_tag">DEVICE VOICE</string>
+    <string name="settings_voice_lang_missing">Language voice pack missing or unsupported on this device.</string>
+    <string name="settings_speech_rate_label">Speech rate</string>
+    <string name="settings_volume_label">Output volume</string>
+    <string name="settings_test_voice">Test Voice</string>
+    <string name="settings_stop_voice">Stop Audio</string>
+    <string name="settings_sample_en">Hey, I\'m Spaidy. Voice output is calibrated and ready.</string>
+    <string name="settings_sample_hi">नमस्ते, मैं स्पाइडी हूँ। आवाज़ आउटपुट तैयार है।</string>
+    <string name="settings_sample_gu">નમસ્તે, હું સ્પાઇડી છું. વોઇસ આઉટપુટ તૈયાર છે.</string>
+    <!-- Phase 4 Memory & Model Info -->
+    <string name="settings_memory_section">Memory &amp; Conversation Privacy</string>
+    <string name="settings_save_history_label">Save conversation history</string>
+    <string name="settings_save_history_note">Stores recent turns locally in Room for multi-turn context.</string>
+    <string name="settings_use_memories_label">Use approved memories</string>
+    <string name="settings_use_memories_note">Only memories you explicitly approve below are shared as context.</string>
+    <string name="settings_memory_count">%1$d saved turns · %2$d approved memories</string>
+    <string name="settings_memory_add_heading">Approve a new memory</string>
+    <string name="settings_memory_label_hint">Label (e.g., Project)</string>
+    <string name="settings_memory_value_hint">Fact or preference</string>
+    <string name="settings_memory_save_button">Approve &amp; Save</string>
+    <string name="settings_memory_quick_project">Approve: Ongoing project is SPAIDY AI</string>
+    <string name="settings_memory_project_label">Project</string>
+    <string name="settings_memory_project_value">Ongoing Android app project is SPAIDY AI</string>
+    <string name="settings_memory_empty">No approved memories yet. Conversations are never saved as permanent memory automatically.</string>
+    <string name="settings_clear_history_button">Clear History</string>
+    <string name="settings_clear_memories_button">Clear Memories</string>
+    <string name="settings_model_section">AI Model &amp; Quota</string>
+    <string name="settings_model_body">Primary: gemini-4-hydrogen (LOW thinking)\nFallback: gemini-3.5-flash-lite (MINIMAL thinking)\nBackend: Firebase AI Logic + App Check (no API key)\nBilling: Free-tier quota applies; no billing required. Rate limits and transient overload automatically try the fallback model.</string>
+
+    <!-- Phase 5 Floating Assistant & Overlay Strings -->
+    <string name="overlay_section_title">Floating Assistant Bubble</string>
+    <string name="overlay_status_running">ACTIVE OVER APPS</string>
+    <string name="overlay_status_stopped">STOPPED</string>
+    <string name="overlay_perm_granted">Overlay permission granted</string>
+    <string name="overlay_perm_missing">Overlay permission required to show over other apps</string>
+    <string name="overlay_start_button">Start Floating Bubble</string>
+    <string name="overlay_stop_button">Stop Floating Service</string>
+    <string name="overlay_grant_button">Enable Overlay</string>
+    <string name="overlay_permission_denied_note">Overlay permission was not granted. In-app Spaidy still works normally, or you can enable it anytime in Settings.</string>
+    <string name="overlay_disclosure_title">Allow Spaidy over other apps?</string>
+    <string name="overlay_disclosure_body">When enabled, Spaidy shows a small draggable character bubble over other apps with a persistent notification and visible Stop button.\n\nPrivacy &amp; Safety:\n• Never captures your screen secretly.\n• Never reads or types passwords.\n• Never automates banking or payment screens.\n• Shows a visible mic badge whenever listening.</string>
+    <string name="overlay_disclosure_confirm">Open Settings</string>
+    <string name="overlay_disclosure_dismiss">Not Now</string>
+    <string name="overlay_notif_channel_name">Floating Assistant</string>
+    <string name="overlay_notif_channel_desc">Keeps SPAIDY\'s user-enabled floating bubble visible with an immediate Stop control.</string>
+    <string name="overlay_notif_title">SPAIDY Floating Assistant</string>
+    <string name="overlay_notif_body">Bubble is active over other apps. Tap Stop to close anytime.</string>
+    <string name="overlay_notif_mic_active">Microphone active · Listening live</string>
+    <string name="overlay_notif_action_stop">Stop</string>
+    <string name="overlay_state_ready">READY</string>
+    <string name="overlay_state_listening">LISTENING</string>
+    <string name="overlay_state_thinking">THINKING</string>
+    <string name="overlay_state_speaking">SPEAKING</string>
+    <string name="overlay_indicator_listening">Listening</string>
+    <string name="overlay_indicator_thinking">Thinking</string>
+    <string name="overlay_indicator_speaking">Speaking</string>
+    <string name="overlay_mic_live_badge">MIC LIVE · Listening…</string>
+    <string name="overlay_tap_to_talk_fallback">Tap-to-talk active (wake-word off)</string>
+    <string name="overlay_transcript_empty">Tap Mic to speak with Spaidy using your voice settings.</string>
+    <string name="overlay_mic_permission_needed">Open SPAIDY to allow microphone permission for voice input.</string>
+    <string name="overlay_confirm_disable_title">Turn off floating SPAIDY?</string>
+    <string name="overlay_confirm_disable_yes">Turn Off</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="overlay_privacy_footer">No screen capture · No password reading · No payment automation</string>
+    <string name="overlay_error_permission_needed">Grant overlay permission before starting the floating bubble.</string>
+    <string name="overlay_error_permission_revoked">Overlay permission was removed. Floating assistant stopped safely.</string>
+    <string name="overlay_error_service_blocked">Android paused or blocked launching the floating service. Try opening SPAIDY first.</string>
+    <string name="overlay_error_attach_failed">Unable to draw the floating bubble on this screen.</string>
+    <string name="cd_floating_bubble">Floating Spaidy assistant bubble. Drag to move or tap to open panel.</string>
+    <string name="cd_floating_bubble_mic_active">Floating Spaidy assistant bubble. Microphone is actively listening.</string>
+    <string name="cd_float_toggle_button">Start or stop floating assistant bubble</string>
+    <string name="cd_panel_close">Collapse panel back to bubble</string>
+    <string name="cd_panel_open_app">Open full SPAIDY app</string>
+    <string name="cd_panel_disable_service">Turn off floating assistant service</string>
+    <string name="wakeword_section_title">Wake-Word Readiness</string>
+    <string name="wakeword_toggle_label">Prepare \"Hey Spaidy\" wake-word</string>
+    <string name="wakeword_badge_standby">TAP-TO-TALK ONLY</string>
+
+    <!-- Phase 6 Screen Vision & Understanding Strings -->
+    <string name="vision_card_title">Screen Vision</string>
+    <string name="vision_sharing_live_badge">SHARING SCREEN</string>
+    <string name="vision_status_off">OFF</string>
+    <string name="vision_status_analyzing">ANALYZING</string>
+    <string name="vision_status_revoked">STOPPED</string>
+    <string name="vision_state_analyzing">Analyzing screen…</string>
+    <string name="vision_share_start">Start Screen Sharing</string>
+    <string name="vision_share_stop">Stop Sharing</string>
+    <string name="vision_analyze_now">Analyze Screen</string>
+    <string name="vision_pick_screenshot">Screenshot</string>
+    <string name="vision_ready_hint">Share your screen with explicit consent or pick a screenshot to explain text, UI elements, or errors.</string>
+    <string name="vision_live_hint">Screen sharing is active in memory only. Tap Analyze Screen or ask &quot;What is on my screen?&quot;</string>
+    <string name="vision_permission_denied_note">Screen-sharing permission was denied or cancelled. You can still analyze a screenshot using the photo picker.</string>
+    <string name="vision_privacy_note">Consent required · No images saved · Protected &amp; password screens skipped · No tapping/typing automation</string>
+    <string name="vision_history_heading">Recent Screen History</string>
+    <string name="vision_history_empty">No screen or screenshot analyses yet.</string>
+    <string name="vision_local_ocr_badge">LOCAL OCR</string>
+    <string name="vision_privacy_guard_badge">PRIVACY GUARD</string>
+    <string name="vision_disclosure_title">Share your screen with Spaidy?</string>
+    <string name="vision_disclosure_body">Android will ask for explicit screen-sharing consent. While sharing:\n\n• A clear SHARING SCREEN indicator and Stop button stay visible.\n• Captured frames stay in memory only and are recycled right after analysis.\n• Blank/protected screens (FLAG_SECURE) and detected password, OTP, card, or PIN screens are skipped.\n• No automated tapping, scrolling, or typing is enabled in this phase.</string>
+    <string name="vision_disclosure_confirm">Continue</string>
+    <string name="vision_disclosure_dismiss">Not Now</string>
+    <string name="vision_error_consent_missing">Screen-sharing consent was not granted. Nothing was captured.</string>
+    <string name="vision_error_service_blocked">Android paused or blocked launching screen sharing. Try again from the SPAIDY app.</string>
+    <string name="vision_notif_channel_name">Screen Vision Sharing</string>
+    <string name="vision_notif_channel_desc">Shows when user-approved screen sharing is active and provides an immediate Stop Sharing button.</string>
+    <string name="vision_notif_title">SPAIDY is sharing your screen</string>
+    <string name="vision_notif_body">Tap Stop Sharing anytime. No screen images are saved to disk.</string>
+    <string name="vision_notif_action_stop">Stop Sharing</string>
+    <string name="cd_stop_screen_share">Stop screen sharing immediately</string>
+    <string name="cd_analyze_screen">Capture and analyze the currently shared screen</string>
+    <string name="cd_pick_screenshot">Pick a screenshot image to analyze without storage permissions</string>
+
+    <!-- Phase 7 Real Android Phone Control Strings -->
+    <string name="accessibility_service_label">SPAIDY Phone Control</string>
+    <string name="accessibility_service_description">Lets SPAIDY perform user-requested navigation, scrolling, button identification, and ordinary text entry only after explicit approval. Never reads passwords, OTPs, banking, or payment screens.</string>
+    <string name="control_card_title">Phone Control</string>
+    <string name="control_status_connected">ENABLED</string>
+    <string name="control_status_reconnecting">ENABLING</string>
+    <string name="control_status_disabled">DISABLED</string>
+    <string name="control_status_running">RUNNING</string>
+    <string name="control_status_confirm">CONFIRM</string>
+    <string name="control_status_completed">DONE</string>
+    <string name="control_status_failed">FAILED</string>
+    <string name="control_status_blocked">BLOCKED</string>
+    <string name="control_status_cancelled">CANCELLED</string>
+    <string name="control_enable_accessibility">Enable in Settings</string>
+    <string name="control_open_accessibility_settings">Accessibility Settings</string>
+    <string name="control_accessibility_ready">Accessibility service connected. Ready for supported actions.</string>
+    <string name="control_accessibility_off">Enable Accessibility in Android Settings for back, scrolling, taps, and text entry. App launching still works without it.</string>
+    <string name="control_accessibility_denied_note">Accessibility permission was not enabled. You can still open apps and use Voice, AI, and Screen Vision normally.</string>
+    <string name="control_accessibility_reconnecting">Enabled in Settings — waiting for Android to finish connecting the service.</string>
+    <string name="control_understood_label">Understood command</string>
+    <string name="control_planned_label">Planned action</string>
+    <string name="control_current_status_label">Current status</string>
+    <string name="control_completed_label">Completed</string>
+    <string name="control_confirm_title">Confirm action before executing</string>
+    <string name="control_confirm_default">This action requires your explicit confirmation before Spaidy continues.</string>
+    <string name="control_confirm_button">Confirm</string>
+    <string name="control_stop_action">Stop Action</string>
+    <string name="control_quick_heading">Try a supported command</string>
+    <string name="control_history_heading">Recent Actions</string>
+    <string name="control_history_empty">No phone control actions executed yet.</string>
+    <string name="control_scope_footer">Not every app supports accessibility control · Passwords, OTPs, banking, and payment screens are never automated</string>
+    <string name="control_disclosure_title">Enable SPAIDY Accessibility Control?</string>
+    <string name="control_disclosure_body">You will be taken to Android Accessibility Settings to turn on SPAIDY manually.\n\nWhen enabled, SPAIDY can:\n• Navigate back and scroll supported screens.\n• List visible buttons/menus and read non-sensitive text.\n• Tap ordinary buttons and enter text in non-sensitive fields.\n\nStrict safety rules:\n• Always asks confirmation before sending messages, posting, deleting, buying, submitting forms, sharing personal info, or changing account settings.\n• Never automates passwords, OTP codes, banking, or payment screens.\n• Never turns on permissions automatically.</string>
+    <string name="control_disclosure_confirm">Open Settings</string>
+    <string name="control_disclosure_dismiss">Not Now</string>
+    <string name="cd_cancel_phone_action">Cancel or stop the current phone control action</string>
+    <string name="cd_enable_accessibility">Review disclosure and open Android Accessibility Settings</string>
+
+    <string name="settings_palette_label">Color Tokens</string>
+    <string name="settings_typography_label">Typography</string>
+    <string name="settings_states_label">Six Character States</string>
+    <string name="settings_scope_notice">Passwords, OTP codes, banking, payment screens, and hidden background listening remain strictly blocked. Accessibility control, screen sharing, and floating overlay operate only when manually enabled by the user.</string>
+    <string name="settings_replay_splash">Splash Screen</string>
+</resources>
