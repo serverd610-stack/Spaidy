@@ -120,17 +120,109 @@ jobs:
             fi
           fi
 
+      - name: Restore Firebase configuration
+        env:
+          FIREBASE_GOOGLE_SERVICES_JSON: ${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON }}
+        run: |
+          python3 - << 'PY'
+          import base64, binascii, os, pathlib, sys
+
+          target = pathlib.Path("app/google-services.json")
+          secret = os.environ.get("FIREBASE_GOOGLE_SERVICES_JSON", "")
+
+          if not secret.strip():
+              if target.is_file() and target.stat().st_size > 0:
+                  print("Using existing app/google-services.json from repository (FIREBASE_GOOGLE_SERVICES_JSON secret not set).")
+                  sys.exit(0)
+              print(
+                  "ERROR: Missing required GitHub Actions secret FIREBASE_GOOGLE_SERVICES_JSON. "
+                  "Add the base64-encoded contents of app/google-services.json under "
+                  "Settings -> Secrets and variables -> Actions -> FIREBASE_GOOGLE_SERVICES_JSON.",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          compact = "".join(secret.split())
+          try:
+              decoded = base64.b64decode(compact, validate=True)
+          except (binascii.Error, ValueError):
+              print(
+                  "ERROR: FIREBASE_GOOGLE_SERVICES_JSON is not valid base64. "
+                  "Encode app/google-services.json with: base64 -w 0 app/google-services.json",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          if not decoded.strip():
+              print("ERROR: Decoded FIREBASE_GOOGLE_SERVICES_JSON secret is empty.", file=sys.stderr)
+              sys.exit(1)
+
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_bytes(decoded)
+          os.chmod(target, 0o600)
+          print(f"Restored app/google-services.json from secret ({len(decoded)} bytes).")
+          PY
+
       - name: Verify Firebase configuration
         run: |
-          test -s app/google-services.json || {
-            echo "ERROR: app/google-services.json is missing or empty."
-            exit 1
-          }
-          grep -q '"package_name": "com.spaidy.ai"' app/google-services.json || {
-            echo "ERROR: app/google-services.json does not contain package_name com.spaidy.ai."
-            exit 1
-          }
-          echo "Verified app/google-services.json contains com.spaidy.ai."
+          python3 - << 'PY'
+          import json, pathlib, sys
+
+          path = pathlib.Path("app/google-services.json")
+          if not path.is_file() or path.stat().st_size == 0:
+              print("ERROR: app/google-services.json is missing or empty.", file=sys.stderr)
+              sys.exit(1)
+
+          try:
+              data = json.loads(path.read_text(encoding="utf-8"))
+          except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+              print("ERROR: app/google-services.json is not valid UTF-8 JSON.", file=sys.stderr)
+              sys.exit(1)
+
+          if not isinstance(data, dict):
+              print("ERROR: app/google-services.json root must be a JSON object.", file=sys.stderr)
+              sys.exit(1)
+
+          project_info = data.get("project_info")
+          if not isinstance(project_info, dict) or not str(project_info.get("project_id", "")).strip():
+              print("ERROR: app/google-services.json is missing project_info.project_id.", file=sys.stderr)
+              sys.exit(1)
+
+          clients = data.get("client")
+          if not isinstance(clients, list) or not clients:
+              print("ERROR: app/google-services.json contains no client entries.", file=sys.stderr)
+              sys.exit(1)
+
+          matched = None
+          for entry in clients:
+              if not isinstance(entry, dict):
+                  continue
+              ci = entry.get("client_info") or {}
+              android = ci.get("android_client_info") or {}
+              if android.get("package_name") == "com.spaidy.ai":
+                  matched = entry
+                  break
+
+          if matched is None:
+              print("ERROR: app/google-services.json does not contain a client for com.spaidy.ai.", file=sys.stderr)
+              sys.exit(1)
+
+          app_id = str((matched.get("client_info") or {}).get("mobilesdk_app_id", "")).strip()
+          api_keys = matched.get("api_key") or []
+          has_api_key = any(
+              isinstance(k, dict) and str(k.get("current_key", "")).strip()
+              for k in api_keys
+          )
+          if not app_id or not has_api_key:
+              print(
+                  "ERROR: The com.spaidy.ai client in app/google-services.json is missing "
+                  "mobilesdk_app_id or api_key.current_key.",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+
+          print("Verified app/google-services.json structure and com.spaidy.ai client configuration.")
+          PY
 
       - name: Enable Gradle wrapper
         run: chmod +x ./gradlew
