@@ -8,9 +8,11 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ai.AIResponseHandler
 import com.example.ai.ConversationManager
+import com.example.ai.FirebaseInitStatus
 import com.example.ai.GeminiAIProvider
 import com.example.ai.SpaidyBrain
 import com.example.ai.SpaidyBrainUiState
+import com.example.ai.SpaidyFirebaseInitializer
 import com.example.control.AndroidPhoneControlBridge
 import com.example.control.SpaidyAccessibilityService
 import com.example.control.SpaidyActionEngine
@@ -58,8 +60,8 @@ class SpaidyVoiceViewModel(
         dao = SpaidyDatabase.getInstance(application).memoryDao(),
     )
     private val conversationManager = ConversationManager(memoryStore = memoryRepository)
-    private val aiProvider = GeminiAIProvider()
-    private val visionProvider = GeminiVisionAIProvider()
+    private val aiProvider = GeminiAIProvider(context = application)
+    private val visionProvider = GeminiVisionAIProvider(context = application)
 
     val voiceEngine: SpaidyVoiceEngine = SpaidyAudioSession(
         scope = viewModelScope,
@@ -117,6 +119,13 @@ class SpaidyVoiceViewModel(
     init {
         val persisted = SpaidyVoiceSettingsStore.load(application)
         voiceEngine.updateSettings(persisted)
+        viewModelScope.launch {
+            SpaidyFirebaseInitializer.status.collect { initStatus ->
+                if (initStatus is FirebaseInitStatus.Failed) {
+                    brain.reportInitializationError(initStatus.reason)
+                }
+            }
+        }
         viewModelScope.launch {
             SpaidyAccessibilityService.isConnected.collect { connected ->
                 actionEngine.refreshAccessibilityStatus(

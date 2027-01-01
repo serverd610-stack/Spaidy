@@ -1,5 +1,6 @@
 package com.example.ai
 
+import android.content.Context
 import android.util.Log
 import com.google.firebase.Firebase
 import com.google.firebase.ai.GenerativeModel
@@ -34,9 +35,12 @@ import java.net.UnknownHostException
  * - Never returns mock or hardcoded fallback text.
  */
 class GeminiAIProvider(
+    context: Context? = null,
     override val primaryModelId: String = PRIMARY_MODEL_ID,
     override val fallbackModelId: String = FALLBACK_MODEL_ID,
 ) : SpaidyAIProvider {
+
+    private val appContext: Context? = context?.applicationContext ?: context
 
     private data class ModelPair(
         val systemInstruction: String,
@@ -81,7 +85,13 @@ class GeminiAIProvider(
         systemInstruction: String,
     ): GenerativeModel {
         val instructionContent = content { text(systemInstruction) }
-        return Firebase.ai.generativeModel(
+        val aiClient = if (appContext != null) {
+            val firebaseApp = SpaidyFirebaseInitializer.requireInitialized(appContext)
+            Firebase.ai(app = firebaseApp)
+        } else {
+            Firebase.ai
+        }
+        return aiClient.generativeModel(
             modelName = modelName,
             generationConfig = generationConfig {
                 temperature = 0.7f
@@ -107,6 +117,8 @@ class GeminiAIProvider(
 
         val models = try {
             getOrCreateModels(systemInstruction)
+        } catch (e: SpaidyAIException) {
+            throw e
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -247,6 +259,10 @@ class GeminiAIProvider(
                 message = "The reply was stopped before finishing. Try a shorter question.",
                 cause = e,
             )
+
+            "default firebaseapp is not initialized" in message ||
+                ("firebaseapp" in message && "not initialized" in message) ->
+                SpaidyAIException.FirebaseNotInitialized(cause = e)
 
             "app check" in message ||
                 HTTP_401_403_REGEX.containsMatchIn(message) -> SpaidyAIException.AuthOrConfig(cause = e)

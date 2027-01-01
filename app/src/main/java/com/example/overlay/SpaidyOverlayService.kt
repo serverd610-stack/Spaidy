@@ -36,6 +36,7 @@ import com.example.ai.AIResponseHandler
 import com.example.ai.ConversationManager
 import com.example.ai.GeminiAIProvider
 import com.example.ai.SpaidyBrain
+import com.example.ai.SpaidyFirebaseInitializer
 import com.example.control.AndroidPhoneControlBridge
 import com.example.control.SpaidyActionEngine
 import com.example.control.SpaidyActionExecutor
@@ -119,8 +120,9 @@ class SpaidyOverlayService : Service() {
             dao = SpaidyDatabase.getInstance(this).memoryDao(),
         )
         val conversationManager = ConversationManager(memoryRepo)
-        val aiProvider = GeminiAIProvider()
-        val visionProvider = GeminiVisionAIProvider()
+        SpaidyFirebaseInitializer.ensureInitialized(this)
+        val aiProvider = GeminiAIProvider(context = this)
+        val visionProvider = GeminiVisionAIProvider(context = this)
 
         voiceEngine = SpaidyAudioSession(
             scope = serviceScope,

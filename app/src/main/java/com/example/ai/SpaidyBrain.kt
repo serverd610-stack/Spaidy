@@ -273,6 +273,20 @@ class SpaidyBrain(
         }
     }
 
+    fun reportInitializationError(message: String) {
+        if (message.isBlank()) return
+        _uiState.update { state ->
+            if (state.status == SpaidyBrainStatus.IDLE || state.status == SpaidyBrainStatus.ERROR) {
+                state.copy(
+                    status = SpaidyBrainStatus.ERROR,
+                    errorMessage = message,
+                )
+            } else {
+                state
+            }
+        }
+    }
+
     fun speakLastReply() {
         val text = _uiState.value.finalReply.ifBlank { _uiState.value.streamingReply }
         if (text.isBlank()) return

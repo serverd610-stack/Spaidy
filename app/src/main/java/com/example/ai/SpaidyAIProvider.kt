@@ -71,6 +71,11 @@ sealed class SpaidyAIException(
         cause: Throwable? = null,
     ) : SpaidyAIException(message, cause)
 
+    class FirebaseNotInitialized(
+        message: String = "Firebase is not initialized in this build (com.spaidy.ai). Check google-services.json and rebuild the app.",
+        cause: Throwable? = null,
+    ) : SpaidyAIException(message, cause)
+
     class Cancelled(
         message: String = "Request cancelled.",
         cause: Throwable? = null,

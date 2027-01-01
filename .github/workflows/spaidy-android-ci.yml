@@ -120,6 +120,18 @@ jobs:
             fi
           fi
 
+      - name: Verify Firebase configuration
+        run: |
+          test -s app/google-services.json || {
+            echo "ERROR: app/google-services.json is missing or empty."
+            exit 1
+          }
+          grep -q '"package_name": "com.spaidy.ai"' app/google-services.json || {
+            echo "ERROR: app/google-services.json does not contain package_name com.spaidy.ai."
+            exit 1
+          }
+          echo "Verified app/google-services.json contains com.spaidy.ai."
+
       - name: Enable Gradle wrapper
         run: chmod +x ./gradlew
 
@@ -160,6 +172,39 @@ jobs:
           if [ -x "$APKSIGNER" ]; then
             "$APKSIGNER" verify --print-certs "$APK"
           fi
+
+          # Ensure FirebaseInitProvider and Google Services resources are packaged in the APK
+          XML_DUMP=$("$AAPT2" dump xmltree --file AndroidManifest.xml "$APK")
+          case "$XML_DUMP" in
+            *"com.google.firebase.provider.FirebaseInitProvider"*) ;;
+            *)
+              echo "ERROR: FirebaseInitProvider missing from packaged APK manifest"
+              exit 1
+              ;;
+          esac
+          RES_DUMP=$("$AAPT2" dump resources "$APK")
+          case "$RES_DUMP" in
+            *"string/google_app_id"*) ;;
+            *)
+              echo "ERROR: google_app_id missing from packaged APK resources"
+              exit 1
+              ;;
+          esac
+          case "$RES_DUMP" in
+            *"string/project_id"*) ;;
+            *)
+              echo "ERROR: project_id missing from packaged APK resources"
+              exit 1
+              ;;
+          esac
+          case "$RES_DUMP" in
+            *"string/google_api_key"*) ;;
+            *)
+              echo "ERROR: google_api_key missing from packaged APK resources"
+              exit 1
+              ;;
+          esac
+          echo "Verified FirebaseInitProvider and Google Services resources in APK."
 
           sha256sum "$APK"
 

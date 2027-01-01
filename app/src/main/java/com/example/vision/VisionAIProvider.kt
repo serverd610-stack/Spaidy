@@ -1,8 +1,10 @@
 package com.example.vision
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import com.example.ai.SpaidyAIException
+import com.example.ai.SpaidyFirebaseInitializer
 import com.example.ai.SpaidyAIResult
 import com.example.voice.SpaidyLanguage
 import com.google.firebase.Firebase
@@ -47,9 +49,12 @@ interface VisionAIProvider {
  * Fallback: `gemini-3.5-flash-lite` (`ThinkingLevel.MINIMAL`, 35s timeout)
  */
 class GeminiVisionAIProvider(
+    context: Context? = null,
     override val primaryModelId: String = PRIMARY_MODEL_ID,
     override val fallbackModelId: String = FALLBACK_MODEL_ID,
 ) : VisionAIProvider {
+
+    private val appContext: Context? = context?.applicationContext ?: context
 
     private val systemPrompt = content {
         text(
@@ -66,8 +71,14 @@ class GeminiVisionAIProvider(
         )
     }
 
-    private fun buildModel(modelName: String, level: ThinkingLevel): GenerativeModel =
-        Firebase.ai.generativeModel(
+    private fun buildModel(modelName: String, level: ThinkingLevel): GenerativeModel {
+        val aiClient = if (appContext != null) {
+            val firebaseApp = SpaidyFirebaseInitializer.requireInitialized(appContext)
+            Firebase.ai(app = firebaseApp)
+        } else {
+            Firebase.ai
+        }
+        return aiClient.generativeModel(
             modelName = modelName,
             generationConfig = generationConfig {
                 temperature = 0.4f
@@ -78,6 +89,7 @@ class GeminiVisionAIProvider(
             },
             systemInstruction = systemPrompt,
         )
+    }
 
     private val primaryModel by lazy { buildModel(primaryModelId, ThinkingLevel.LOW) }
     private val fallbackModel by lazy { buildModel(fallbackModelId, ThinkingLevel.MINIMAL) }
@@ -197,6 +209,9 @@ class GeminiVisionAIProvider(
                 SpaidyAIException.TimedOut(cause = e)
             e is ResponseStoppedException ->
                 SpaidyAIException.InvalidResponse("Screen analysis stopped early. Please retry.", cause = e)
+            "default firebaseapp is not initialized" in msg ||
+                ("firebaseapp" in msg && "not initialized" in msg) ->
+                SpaidyAIException.FirebaseNotInitialized(cause = e)
             "app check" in msg || "401" in msg || "403" in msg ->
                 SpaidyAIException.AuthOrConfig(cause = e)
             e is UnknownHostException || e is IOException ->
